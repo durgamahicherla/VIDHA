@@ -1,21 +1,23 @@
-# VIDHA 2.0 – AI-Powered Smart Study Planner
+# VIDHA 2.0 – AI-Powered Smart Study Planner 🚀
 
-**VIDHA** is an AI-powered study planning and productivity platform designed to help students organize their learning, track academic progress, prepare for interviews, and improve their study habits through intelligent assistance.
+**VIDHA** is an AI-powered smart study planning and productivity platform designed to help students organize their learning, track academic progress, prepare for interviews, and build effective study habits through intelligent assistance.
 
-VIDHA combines personalized study planning, AI-powered interaction, quizzes, progress tracking, and interview preparation in one platform.
+VIDHA brings personalized study planning, AI-powered interaction, quizzes, progress tracking, and interview preparation together in one platform.
+
+🌐 **Live Demo:** https://vidha-three.vercel.app/
 
 ## ✨ Features
 
-- **AI Study Assistant (Aura AI):** Interact with an AI assistant powered by Google Gemini for study-related guidance.
+- **Aura AI – AI Study Assistant:** Get intelligent study-related guidance and interact with an AI assistant powered by Google Gemini.
 - **Smart Study Planner:** Create and manage personalized study plans based on subjects, available study hours, and exam dates.
-- **Quiz Module:** Practice quizzes and track quiz performance.
-- **Progress Tracking:** Monitor learning progress and quiz results.
+- **Quiz Module:** Practice quizzes and evaluate your knowledge.
+- **Progress Tracking:** Monitor learning progress and quiz performance.
 - **Interview Preparation:** Access interview preparation resources.
-- **Mock Interview:** Practice interview sessions.
-- **Study Timer:** Manage focused study sessions.
+- **Mock Interview:** Practice interview sessions to improve interview readiness.
+- **Study Timer:** Manage focused study sessions and improve productivity.
 - **Mood Check-in:** Record your study mood.
 - **Leaderboard:** View learning activity and rankings.
-- **Secure Authentication:** Student signup and login with JWT-based authentication.
+- **Secure Authentication:** Student registration and login using JWT-based authentication.
 
 ## 🛠️ Tech Stack
 
@@ -36,12 +38,16 @@ VIDHA combines personalized study planning, AI-powered interaction, quizzes, pro
 - Maven
 
 ### Database
-- MySQL
+- MySQL-compatible database (TiDB Cloud)
 
 ### AI Integration
 - Google Gemini API
 
-### Tools
+### Deployment
+- Vercel – Frontend Hosting
+- Render – Backend Hosting
+
+### Development Tools
 - Visual Studio Code
 - Spring Tool Suite (STS)
 - MySQL Workbench
@@ -78,6 +84,13 @@ VIDHA/
 └── README.md
 ```
 
+## 🚀 Live Deployment
+
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://vidha-three.vercel.app/ |
+| Backend | Render | https://vidha-backend-js3a.onrender.com |
+
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
@@ -108,18 +121,12 @@ Configure the required environment variables before running the application.
 
 ### 4. Database Configuration
 
-Create a MySQL database:
-
-```sql
-CREATE DATABASE vidha_db;
-```
-
-Configure these environment variables:
+Configure the database connection and required environment variables:
 
 ```text
-DB_URL=jdbc:mysql://localhost:3306/vidha_db
-DB_USERNAME=your_mysql_username
-DB_PASSWORD=your_mysql_password
+DB_URL=your_database_url
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
 JWT_SECRET=your_generated_jwt_secret
 GEMINI_API_KEY=your_gemini_api_key
 ```
@@ -128,7 +135,7 @@ Never commit actual passwords, JWT secrets, or API keys to GitHub.
 
 ### 5. Run the Backend
 
-Run the Spring Boot application.
+Run the Spring Boot application using STS or Maven.
 
 Backend default URL:
 
@@ -141,14 +148,15 @@ http://localhost:8080
 - Password encryption using BCrypt.
 - JWT-based authentication.
 - Protected backend API endpoints.
-- Gemini API key maintained on the backend.
+- Gemini API key maintained securely on the backend.
 - Sensitive configuration managed through environment variables.
+- Frontend and backend communication through REST APIs.
 
-## 🚀 Future Enhancements
+## 🔮 Future Enhancements
 
 - Advanced AI-based personalized learning recommendations.
 - Enhanced mock interview evaluation.
-- Detailed learning analytics.
+- Detailed learning analytics and reports.
 - Additional intelligent study assistance features.
 
 ## 👩‍💻 Developer
@@ -157,8 +165,9 @@ http://localhost:8080
 
 B.Tech – Computer Science and Engineering (AI & ML)
 
-- GitHub: [durgamahicherla](https://github.com/durgamahicherla)
-- Project Repository: [VIDHA](https://github.com/durgamahicherla/VIDHA)
+- **GitHub:** https://github.com/durgamahicherla
+- **Project Repository:** https://github.com/durgamahicherla/VIDHA
+- **Live Application:** https://vidha-three.vercel.app/
 
 ---
 
