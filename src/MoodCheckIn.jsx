@@ -33,11 +33,11 @@ function MoodCheckIn() {
   }
 
   return (
-    <div className="min-h-screen bg-[#111329] text-white flex items-center justify-center px-4 py-10 relative overflow-hidden">
+    <div className="min-h-screen bg-[#0D0B16] text-white flex items-center justify-center px-4 py-10 relative overflow-hidden">
 
       {/* Background decoration */}
       <div className="absolute top-[-120px] right-[-80px] w-80 h-80 bg-violet-600/20 rounded-full blur-[110px]" />
-      <div className="absolute bottom-[-120px] left-[-80px] w-80 h-80 bg-cyan-500/10 rounded-full blur-[110px]" />
+      <div className="absolute bottom-[-120px] left-[-80px] w-80 h-80 bg-violet-500/10 rounded-full blur-[110px]" />
 
       <motion.div
         initial={{ opacity: 0, y: 25 }}
@@ -45,7 +45,7 @@ function MoodCheckIn() {
         transition={{ duration: 0.5 }}
         className="relative w-full max-w-2xl"
       >
-        <div className="bg-[#1c1d3a] border border-white/10 rounded-3xl p-6 sm:p-9 shadow-2xl shadow-purple-950/30">
+        <div className="bg-[#111329] border border-white/10 rounded-3xl p-6 sm:p-9 shadow-2xl shadow-purple-950/30">
 
           {/* Header */}
           <div className="text-center mb-9">
@@ -65,7 +65,9 @@ function MoodCheckIn() {
           {/* Mood selection */}
           <div className="mb-9">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-lg">How are you feeling today?</h2>
+              <h2 className="font-semibold text-lg">
+                How are you feeling today?
+              </h2>
               <span className="text-xs text-[#a1a1bd]">Step 01</span>
             </div>
 
@@ -80,17 +82,27 @@ function MoodCheckIn() {
                   className={`flex flex-col items-center justify-center gap-2 rounded-2xl border p-3 sm:p-4 transition-all duration-200 ${
                     mood === item.value
                       ? `${item.color} scale-105 shadow-lg`
-                      : 'bg-[#242546] border-white/5 hover:border-violet-400/40'
+                      : 'bg-[#1B1A32] border-white/5 hover:border-violet-400/40'
                   }`}
                 >
-                  <span className="text-2xl sm:text-3xl">{item.emoji}</span>
-                  <span className={`text-[10px] sm:text-xs font-medium ${
-                    mood === item.value ? 'text-white' : 'text-[#a1a1bd]'
-                  }`}>
+                  <span className="text-2xl sm:text-3xl">
+                    {item.emoji}
+                  </span>
+
+                  <span
+                    className={`text-[10px] sm:text-xs font-medium ${
+                      mood === item.value
+                        ? 'text-white'
+                        : 'text-[#a1a1bd]'
+                    }`}
+                  >
                     {item.label}
                   </span>
+
                   {mood === item.value && (
-                    <span className="text-[10px] text-violet-300">Selected ✓</span>
+                    <span className="text-[10px] text-violet-300">
+                      Selected ✓
+                    </span>
                   )}
                 </motion.button>
               ))}
@@ -98,17 +110,21 @@ function MoodCheckIn() {
           </div>
 
           {/* Focus slider */}
-          <div className="mb-8 bg-[#242546] border border-white/5 rounded-2xl p-5">
+          <div className="mb-8 bg-[#1B1A32] border border-white/5 rounded-2xl p-5">
             <div className="flex justify-between items-center mb-4">
               <div>
-                <h2 className="font-semibold">Your Focus Level</h2>
+                <h2 className="font-semibold">
+                  Your Focus Level
+                </h2>
                 <p className="text-xs text-[#a1a1bd] mt-1">
                   How ready are you to concentrate?
                 </p>
               </div>
 
               <div className="text-right">
-                <span className="text-2xl font-bold text-violet-400">{focus}</span>
+                <span className="text-2xl font-bold text-violet-400">
+                  {focus}
+                </span>
                 <span className="text-sm text-[#a1a1bd]">/10</span>
               </div>
             </div>
@@ -138,7 +154,9 @@ function MoodCheckIn() {
               <label className="font-semibold text-sm">
                 Today's Study Intention
               </label>
-              <span className="text-xs text-[#777895]">Optional</span>
+              <span className="text-xs text-[#777895]">
+                Optional
+              </span>
             </div>
 
             <textarea
@@ -146,7 +164,7 @@ function MoodCheckIn() {
               onChange={(e) => setIntention(e.target.value)}
               placeholder="What would you like to achieve today?"
               rows={2}
-              className="w-full bg-[#242546] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none resize-none focus:border-violet-500 transition"
+              className="w-full bg-[#1B1A32] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none resize-none focus:border-violet-500 transition"
             />
           </div>
 
@@ -157,7 +175,7 @@ function MoodCheckIn() {
             className={`w-full font-semibold py-4 rounded-xl transition-all duration-300 ${
               mood
                 ? 'bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white shadow-lg shadow-purple-900/30 hover:-translate-y-0.5'
-                : 'bg-[#30314e] text-gray-500 cursor-not-allowed'
+                : 'bg-[#1B1A32] text-gray-500 cursor-not-allowed'
             }`}
           >
             Start My Study Session <span className="ml-2">→</span>
