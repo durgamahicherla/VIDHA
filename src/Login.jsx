@@ -38,10 +38,6 @@ function Login() {
   }),
 })
 
-      if (!response.ok) {
-        setError(data.message || 'Invalid email or password.')
-        return
-      }
 
       // Store JWT token securely for API requests.
 // Never store the password.
