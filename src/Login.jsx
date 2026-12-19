@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { apiFetch } from './services/api'
 
 function Login() {
   const navigate = useNavigate()
@@ -29,18 +30,13 @@ function Login() {
     try {
       setLoading(true)
 
-      const response = await fetch('http://localhost:8080/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          password: password,
-        }),
-      })
-
-      const data = await response.json()
+      const data = await apiFetch('/api/auth/login', {
+  method: 'POST',
+  body: JSON.stringify({
+    email: email.trim(),
+    password: password,
+  }),
+})
 
       if (!response.ok) {
         setError(data.message || 'Invalid email or password.')

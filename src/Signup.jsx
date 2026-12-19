@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { apiFetch } from './services/api'
 
 function Signup() {
   const navigate = useNavigate()
@@ -38,20 +39,15 @@ function Signup() {
     try {
       setLoading(true)
 
-      const response = await fetch('http://localhost:8080/api/auth/signup', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim(),
-          password: password,
-          preferredLanguage: language,
-        }),
-      })
-
-      const data = await response.json()
+      const data = await apiFetch('/api/auth/signup', {
+  method: 'POST',
+  body: JSON.stringify({
+    fullName: fullName.trim(),
+    email: email.trim(),
+    password: password,
+    preferredLanguage: language,
+  }),
+})
 
       if (!response.ok) {
         setError(data.message || 'Signup failed. Please try again.')
