@@ -1,4 +1,5 @@
-const API_BASE_URL = 'http://localhost:8080'
+const API_BASE_URL =
+  import.meta.env.API_BASE_URL || 'http://localhost:8080'
 
 export async function apiFetch(endpoint, options = {}) {
   const token = localStorage.getItem('vidhaToken')
